@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>CRM Demo</title>
+<style>
+body { font-family: Arial; margin:0; }
+.login, .dashboard { display:none; }
+.active { display:block; }
+.sidebar { width:200px; background:#333; color:#fff; height:100vh; float:left; }
+.sidebar button { width:100%; padding:10px; background:none; color:white; border:none; cursor:pointer; }
+.content { margin-left:200px; padding:20px; }
+</style>
+</head>
+<body>
+
+<div id="login" class="login active">
+<h2>Login CRM</h2>
+<input type="text" placeholder="Correo"><br><br>
+<input type="password" placeholder="Contraseña"><br><br>
+<button onclick="login()">Ingresar</button>
+</div>
+
+<div id="dashboard" class="dashboard">
+<div class="sidebar">
+<button onclick="show('clientes')">Clientes</button>
+<button onclick="show('ventas')">Ventas</button>
+<button onclick="show('reportes')">Reportes</button>
+</div>
+
+<div class="content">
+<div id="clientes">
+<h2>Clientes</h2>
+<p>Lista de clientes...</p>
+</div>
+
+<div id="ventas" style="display:none;">
+<h2>Ventas</h2>
+<p>Embudo de ventas...</p>
+</div>
+
+<div id="reportes" style="display:none;">
+<h2>Reportes</h2>
+<p>Gráficos e indicadores...</p>
+</div>
+</div>
+</div>
+
+<script>
+function login() {
+document.getElementById("login").classList.remove("active");
+document.getElementById("dashboard").classList.add("active");
+}
+
+function show(module) {
+document.getElementById("clientes").style.display="none";
+document.getElementById("ventas").style.display="none";
+document.getElementById("reportes").style.display="none";
+document.getElementById(module).style.display="block";
+}
+</script>
+
+</body>
+</html>
